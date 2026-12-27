@@ -1,0 +1,6 @@
+no,method,case_id
+066,build,uno_r4_wifi
+042,unit,test_042_umbrella_not_required_at_0_percent
+042,unit,test_042_umbrella_not_required_at_29_percent
+043,unit,test_043_umbrella_required_at_30_percent
+043,unit,test_043_umbrella_required_at_100_percent

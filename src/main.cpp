@@ -10,6 +10,7 @@
 #include <ArduinoJson.h>
 #include "secrets.h"
 #include <EEPROM.h>
+#include "umbrella.h"
 
 int wifiStatus = WL_IDLE_STATUS;
 int receivedTimeMinutes;
@@ -296,11 +297,7 @@ void updateUmbrellaStatus(int timeMinutes){
     return;
   }
 
-  if(precipitation_probability_max >= 30){
-    needUmbrella = true;
-  }else{
-    needUmbrella = false;
-  }
+  needUmbrella = isUmbrellaRequired(precipitation_probability_max);
   shouldResetPrecipitationProbability = false;
 }
 
