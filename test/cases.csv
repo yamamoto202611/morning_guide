@@ -1,5 +1,11 @@
 no,method,case_id
 066,build,uno_r4_wifi
+021,unit,test_021_initial_minutes_from_0829_to_0830
+021,unit,test_021_initial_minutes_from_0000_to_2359
+022,unit,test_022_initial_minutes_from_0831_to_0830
+022,unit,test_022_initial_minutes_from_2359_to_0000
+023,unit,test_023_initial_minutes_from_0000_to_0000
+023,unit,test_023_initial_minutes_from_2359_to_2359
 042,unit,test_042_umbrella_not_required_at_0_percent
 042,unit,test_042_umbrella_not_required_at_29_percent
 043,unit,test_043_umbrella_required_at_30_percent

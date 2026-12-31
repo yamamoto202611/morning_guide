@@ -10,6 +10,7 @@
 #include <ArduinoJson.h>
 #include "secrets.h"
 #include <EEPROM.h>
+#include "remaining_time.h"
 #include "umbrella.h"
 
 int wifiStatus = WL_IDLE_STATUS;
@@ -177,14 +178,8 @@ int getCurrentTimeMinutes(){
 }
 
 void setDurationMillis(int timeMinutes){
-  const int minutesPerDay = 24 * 60;
   const int currentTimeMinutes = getCurrentTimeMinutes();
-  int remainingTimeMinutes = timeMinutes - currentTimeMinutes;
-
-  if(remainingTimeMinutes <= 0){
-    // 受信時刻が現在時刻以前の時は、受信時刻を明日の日時に変換する
-    remainingTimeMinutes += minutesPerDay;
-  }
+  const int remainingTimeMinutes = calculateInitialRemainingMinutes(currentTimeMinutes, timeMinutes);
 
   startMillis = millis();
   durationMillis = remainingTimeMinutes * 60UL * 1000UL;

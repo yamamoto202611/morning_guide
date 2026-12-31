@@ -153,7 +153,7 @@ function Invoke-EvaluationProcess($stage, $file, $arguments, $directory, $buildD
 function Get-BuildError($streams) {
     # Apply the original compiler/linker rules to both raw streams, without logging the lines.
     foreach ($text in $streams.stdout, $streams.stderr) {
-        if ($text -match '(?<source>(?:test_)?main\.cpp|umbrella\.h):(?<line>\d+)[^\r\n]*error:|(?<link>undefined reference|multiple definition)') {
+        if ($text -match '(?<source>(?:test_)?main\.cpp|remaining_time\.h|umbrella\.h):(?<line>\d+)[^\r\n]*error:|(?<link>undefined reference|multiple definition)') {
             if ($Matches.link) { return "Link error: $($Matches.link)" }
             $location = $Matches.source
             $number = $Matches.line
@@ -311,6 +311,7 @@ try {
         New-Item -ItemType Directory -Path "$board\src", "$board\include" | Out-Null
         Copy-Item -LiteralPath "$root\platformio.ini" -Destination $board
         Copy-Item -LiteralPath "$root\src\main.cpp" -Destination "$board\src"
+        Copy-Item -LiteralPath "$root\include\remaining_time.h" -Destination "$board\include"
         Copy-Item -LiteralPath "$root\include\umbrella.h" -Destination "$board\include"
         Set-Content -LiteralPath "$board\src\secrets.h" -Encoding ascii -Value @(
             'char ssid[] = "dummy";'
